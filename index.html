@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Animated Dice Simulation</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    margin-top: 60px;
+    background: #f5f5f5;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+.dice {
+    font-size: 120px;
+    margin: 30px;
+    transition: transform 0.1s;
+}
+
+button {
+    font-size: 18px;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.stats {
+    margin-top: 20px;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Dice Roll Simulation (With Animation)</h1>
+
+<div class="dice" id="dice">🎲</div>
+
+<button onclick="rollDice()">Roll Dice</button>
+<button onclick="resetStats()">Reset</button>
+
+<div class="stats">
+    <p>Roll Count: <span id="count">0</span></p>
+    <p>Last Roll: <span id="last">-</span></p>
+</div>
+
+<script>
+let count = 0;
+let rolling = false;
+
+const faces = ["⚀","⚁","⚂","⚃","⚄","⚅"];
+
+function rollDice() {
+    if (rolling) return; // prevents spam clicking
+
+    rolling = true;
+
+    let dice = document.getElementById("dice");
+    let interval = setInterval(() => {
+        let randomFace = Math.floor(Math.random() * 6);
+        dice.innerText = faces[randomFace];
+        
+        // small spin effect
+        dice.style.transform = `rotate(${Math.random() * 40 - 20}deg)`;
+    }, 80);
+
+    // stop after 1.2 seconds
+    setTimeout(() => {
+        clearInterval(interval);
+
+        let finalRoll = Math.floor(Math.random() * 6) + 1;
+
+        dice.innerText = faces[finalRoll - 1];
+        dice.style.transform = "rotate(0deg)";
+
+        document.getElementById("last").innerText = finalRoll;
+
+        count++;
+        document.getElementById("count").innerText = count;
+
+        rolling = false;
+    }, 1200);
+}
+
+function resetStats() {
+    count = 0;
+    document.getElementById("count").innerText = 0;
+    document.getElementById("last").innerText = "-";
+    document.getElementById("dice").innerText = "🎲";
+}
+</script>
+
+</body>
+</html>
